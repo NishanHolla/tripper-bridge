@@ -85,3 +85,10 @@ The saved active marker intentionally survives system teardown, but not the app'
 While parked, verify: screen-off direction updates; swipe-away behavior; system-driven process eviction and restart; explicit Stop remaining stopped; notification-listener reconnection; short Bluetooth interruptions; and retry exhaustion with the bike turned off. Compare RAM, CPU and battery use before claiming efficiency. A Force stop is not equivalent to an ordinary low-memory process kill and cannot validate sticky restart.
 
 References: [Android foreground services](https://developer.android.com/develop/background-work/services/fgs), [Service.START_STICKY](https://developer.android.com/reference/android/app/Service#START_STICKY), [wake-lock battery considerations](https://developer.android.com/develop/background-work/background-tasks/awake/wakelock).
+
+
+## License
+
+Project-authored source code and documentation are licensed under [MIT + NO CLAUDE (MITNC-1.0)](LICENSE), SPDX identifier `LicenseRef-MITNC-1.0`, copyright 2026 Nishan Holla. This is a custom source-available license, not standard MIT or an OSI-approved open-source license. Its exclusions and conditions are defined in the license text.
+
+The license template comes from the [frozen MITNC-1.0 text](https://github.com/the-shop/mitnc/blob/8dea197056e82416279401cd7223d6ff8ad0f198/versions/MITNC-1.0/LICENSE). Third-party components, including the Gradle wrapper, retain their existing licenses and notices; the project license does not replace those terms.
