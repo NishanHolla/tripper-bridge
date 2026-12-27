@@ -14,6 +14,18 @@ public final class BridgeService extends Service {
     private static volatile BridgeService live;
     private static volatile String latestStatus = "Stopped. Allow access, then scan to begin.";
     public static String statusText() { return latestStatus; }
+    public static String connectionText() {
+        BridgeService s = live;
+        if (s == null || s.stopping) return "Not connected";
+        if (s.ready) return s.resume ? "Pod linked" : "Pairing needed";
+        if (s.gatt != null) return "Connecting…";
+        if (s.scanning) return "Searching…";
+        return "Waiting for pod";
+    }
+    public static Navigation currentNavigation() {
+        BridgeService s = live;
+        return s != null && s.ready && !s.resetToClock && (s.resume || s.pinSent) ? s.nav : null;
+    }
     private final Handler handler = new Handler(Looper.getMainLooper());
     private BluetoothAdapter adapter;
     private BluetoothGatt gatt;

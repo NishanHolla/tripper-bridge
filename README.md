@@ -1,10 +1,10 @@
-# Tripper Bridge · Android 0.2
+# Tripper Bridge · Android 0.3
 
 An experimental, local bridge from English Google Maps navigation notifications to the Royal Enfield **Tripper navigation pod** (`RE_DISP`). It does not support the full-screen Tripper Dash TFT.
 
 ## Install and first test
 
-Download the [version 0.2 test APK](dist/TripperBridge-0.2-debug.apk?raw=true). Android 8.0 or newer and Bluetooth LE are required. Transfer the file to your phone and open it. If Android asks, allow installation for the file manager used to open this APK; you can revoke that permission afterward.
+Download the [version 0.3 test APK](dist/TripperBridge-0.3-debug.apk?raw=true). Android 8.0 or newer and Bluetooth LE are required. Transfer the file to your phone and open it. If Android asks, allow installation for the file manager used to open this APK; you can revoke that permission afterward.
 
 1. Close or force-stop the Royal Enfield app so it does not compete for the pod connection.
 2. Open Tripper Bridge and grant Bluetooth/Nearby devices permission. Android 8–11 requires location permission and enabled location services for BLE scans. The bridge never requests GPS fixes. Notification permission on Android 13+ keeps the connection notification visible.
@@ -92,3 +92,12 @@ References: [Android foreground services](https://developer.android.com/develop/
 Project-authored source code and documentation are licensed under [MIT + NO CLAUDE (MITNC-1.0)](LICENSE), SPDX identifier `LicenseRef-MITNC-1.0`, copyright 2026 Nishan Holla. This is a custom source-available license, not standard MIT or an OSI-approved open-source license. Its exclusions and conditions are defined in the license text.
 
 The license template comes from the [frozen MITNC-1.0 text](https://github.com/the-shop/mitnc/blob/8dea197056e82416279401cd7223d6ff8ad0f198/versions/MITNC-1.0/LICENSE). Third-party components, including the Gradle wrapper, retain their existing licenses and notices; the project license does not replace those terms.
+
+
+## Version 0.3 interface and Google Maps launch
+
+The app now has a dark Ride dashboard with connection status, the current supported turn and distance, and Google Maps launch controls. The separate Setup tab groups permissions, pod discovery, PIN pairing, the parked display test, and battery settings. Pairing feedback appears directly in Setup as well as on Ride. Screen updates follow service events and activity lifecycle changes; no UI polling or additional runtime library was added.
+
+The manifest declares package visibility for `com.google.android.apps.maps`. This fixes the missing declaration that could cause Android 11+ to hide an installed Maps app from the launcher lookup. If the launcher lookup still fails, the app attempts a direct Maps geo intent. Only an actual launch failure shows troubleshooting, without claiming that Maps is necessarily absent.
+
+The APK targets Android API 35 and keeps the existing application ID and debug signing identity so it can update the earlier test build. Compilation, Android lint, packaged-manifest inspection and signing checks are available locally. No phone or emulator was available to validate the visual layout, Maps launch or pod connection at runtime.
